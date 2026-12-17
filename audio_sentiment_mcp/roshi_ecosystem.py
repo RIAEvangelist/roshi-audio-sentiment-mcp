@@ -234,7 +234,8 @@ def register_with_server_manager(
     bind_host: str = "127.0.0.1",
     expected_exposure: str = "local_only",
     pid: int | None = None,
-    command: list[str] | None = None,
+    command: str | list[str] | None = None,
+    args: list[str] | None = None,
     health_path: str = "/api/v1/health",
     blurb: str = SERVICE_BLURB,
     icon_path: str | Path | None = None,
@@ -278,11 +279,18 @@ def register_with_server_manager(
     if pid:
         payload["pid"] = int(pid)
     if command:
-        payload["command"] = command
+        if isinstance(command, list):
+            payload["command"] = str(command[0])
+            if len(command) > 1 and not args:
+                payload["args"] = [str(x) for x in command[1:]]
+        else:
+            payload["command"] = str(command)
+    if args:
+        payload["args"] = [str(x) for x in args]
     if logo_path.is_file():
         payload["icon_path"] = str(logo_path)
 
-    res = http_json("POST", f"{SERVER_MANAGER_URL}/api/v1/servers", payload, timeout=1.2)
+    res = http_json("POST", f"{SERVER_MANAGER_URL}/api/v1/servers", payload, timeout=4.0)
     return {
         "status": "registered" if (res and res.get("status") == "ok") else "failed",
         "registered": bool(res and res.get("status") == "ok"),
