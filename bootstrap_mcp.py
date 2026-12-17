@@ -24,7 +24,7 @@ def _venv_python() -> Path:
 
 def _ensure_venv() -> Path:
     py = _venv_python()
-    marker = VENV_DIR / ".installed_audio_sentiment_0_1_0"
+    marker = VENV_DIR / ".installed_audio_sentiment_0_1_1"
     if py.is_file() and marker.is_file():
         return py
 
@@ -49,7 +49,10 @@ def _ensure_venv() -> Path:
         "mcp>=1.2.0",
         "numpy>=1.26.0",
         "pillow>=10.0.0",
+        "sounddevice>=0.4.6",
     ]
+    if sys.platform == "win32":
+        pip_cmd.append("pyaudiowpatch>=0.2.12")
     subprocess.run(pip_cmd, stdout=sys.stderr, stderr=sys.stderr, check=True)
     subprocess.run(
         [str(py), "-m", "pip", "install", "--quiet", "--no-cache-dir", "--no-deps", "-e", str(REPO_ROOT)],

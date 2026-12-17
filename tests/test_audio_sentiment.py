@@ -17,7 +17,7 @@ from audio_sentiment_mcp.diarizer import analyze_audio_file, detect_emotional_sh
 from audio_sentiment_mcp.engines import analyze_segment_affect, compute_acoustic_lexical_divergence
 from audio_sentiment_mcp.fusion import fuse_envelopes
 from audio_sentiment_mcp.hosting import AudioSentimentHTTPServer
-from audio_sentiment_mcp.live_stream import LiveSentimentManager
+from audio_sentiment_mcp.live_stream import LiveSentimentManager, OnlineSpeakerTracker, list_audio_devices
 from audio_sentiment_mcp.policy import PolicyLockedError, PrivacyPolicy
 from audio_sentiment_mcp.prosody import extract_prosody_features, predict_prosody_affect
 from audio_sentiment_mcp.schema import CANONICAL_EMOTIONS, build_sentiment_envelope, normalize_emotion_scores
@@ -281,8 +281,16 @@ def test_http_studio_endpoints(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
         with urllib.request.urlopen(f"{base}/", timeout=3) as r:
             html = r.read().decode("utf-8")
         assert "Roshi's Audio Sentiment Studio" in html
+        assert "Real-Time Live Monitor" in html
+        assert "Start Hardware Mic" in html
+        assert "Start System Audio (Calls/Video)" in html
         assert "mokugyo.png" in html
         assert "Theater (T)" in html
+
+        with urllib.request.urlopen(f"{base}/api/v1/live/devices", timeout=3) as r:
+            devs = json.loads(r.read().decode("utf-8"))
+        assert devs["status"] == "ok"
+        assert "microphones" in devs and "system_loopbacks" in devs
 
         with urllib.request.urlopen(f"{base}/manifest.webmanifest", timeout=3) as r:
             mf = json.loads(r.read().decode("utf-8"))
@@ -290,3 +298,19 @@ def test_http_studio_endpoints(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
     finally:
         srv.shutdown()
         srv.server_close()
+
+
+def test_realtime_online_multi_speaker_diarization(tmp_path: Path):
+    vault = SentimentVault(vault_dir=tmp_path / "vault", policy=PrivacyPolicy(tmp_path / "policy.json"))
+    mgr = LiveSentimentManager(vault=vault)
+    mgr.start(source="push", engine_mode="prosody", diarize_live=True, roster=["Alice", "Bob"], publish_agent_board=False)
+
+    v1 = _synth_voice(1.2, f0_hz=115.0, amp=0.22, mod_rate=2.5)
+    v2 = _synth_voice(1.2, f0_hz=280.0, amp=0.60, vibrato_hz=6.5, vibrato_depth=28.0, noise=0.05, mod_rate=5.0)
+    r1 = mgr.ingest_float32(v1, auto_diarize=True)
+    r2 = mgr.ingest_float32(v2, auto_diarize=True)
+    assert r1["envelope"]["subject_id"] != r2["envelope"]["subject_id"]
+    assert len(r2["live_speakers"]) == 2
+    renamed = mgr.rename_live_speaker(r1["envelope"]["subject_id"], "Dr. Alice")
+    assert any(s["subject_label"] == "Dr. Alice" for s in renamed["live_speakers"])
+    mgr.stop(save_to_vault=False)

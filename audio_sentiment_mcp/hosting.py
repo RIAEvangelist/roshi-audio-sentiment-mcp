@@ -42,7 +42,7 @@ from .desktop_app import (
 from .diarizer import analyze_audio_file, detect_emotional_shifts_in_timeline
 from .engines import detect_engine_capabilities
 from .fusion import fuse_live_with_visual_sibling
-from .live_stream import get_live_manager
+from .live_stream import get_live_manager, list_audio_devices
 from .policy import PrivacyPolicy
 from .process_identity import apply_current_process_identity, ensure_branded_launcher
 from .roshi_ecosystem import ecosystem_status, register_async
@@ -436,6 +436,8 @@ class _StudioRequestHandler(BaseHTTPRequestHandler):
                 self._send_file_range(Path(exp["output_path"]), download_name=Path(exp["output_path"]).name)
             elif path == "/api/v1/live/status":
                 self._send_json(200, {"status": "ok", **self.server.live.status()})
+            elif path == "/api/v1/live/devices":
+                self._send_json(200, {"status": "ok", **list_audio_devices()})
             elif path == "/api/v1/live/latest":
                 limit = int((qs.get("limit") or ["30"])[0])
                 self._send_json(200, {"status": "ok", **self.server.live.latest(limit=limit)})
@@ -508,13 +510,24 @@ class _StudioRequestHandler(BaseHTTPRequestHandler):
                 self._send_json(200, out)
             elif path == "/api/v1/live/start":
                 out = self.server.live.start(
-                    source=str(body.get("source") or "push"),
+                    source=str(body.get("source") or "mic"),
                     device_index=body.get("device_index"),
+                    loopback_device_index=body.get("loopback_device_index"),
                     engine_mode=str(body.get("engine_mode") or "hybrid"),
-                    window_ms=int(body.get("window_ms") or 2000),
+                    window_ms=int(body.get("window_ms") or 1600),
+                    hop_ms=int(body.get("hop_ms") or 450),
+                    diarize_live=bool(body.get("diarize_live", True)),
+                    roster=body.get("roster"),
+                    auto_fuse_visual=bool(body.get("auto_fuse_visual", False)),
                     publish_agent_board=bool(body.get("publish_agent_board", True)),
                 )
                 self._send_json(200, {"status": "ok", **out})
+            elif path == "/api/v1/live/rename-speaker":
+                out = self.server.live.rename_live_speaker(
+                    str(body.get("subject_id") or ""),
+                    str(body.get("label") or ""),
+                )
+                self._send_json(200, out)
             elif path == "/api/v1/live/stop":
                 out = self.server.live.stop(save_to_vault=bool(body.get("save_to_vault", True)))
                 self._send_json(200, {"status": "ok", **out})

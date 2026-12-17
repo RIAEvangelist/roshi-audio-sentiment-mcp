@@ -326,7 +326,7 @@ def _cluster_speakers(
     *,
     max_speakers: int = 8,
     min_speakers: int = 1,
-    cosine_threshold: float = 0.80,
+    cosine_threshold: float = 0.86,
 ) -> list[int]:
     """Agglomerative average-linkage cosine clustering for standalone multi-voice diarization."""
     n = len(embeddings)

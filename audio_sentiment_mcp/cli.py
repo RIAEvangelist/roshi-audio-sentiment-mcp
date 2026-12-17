@@ -14,7 +14,7 @@ from .diarizer import analyze_audio_file
 from .engines import detect_engine_capabilities
 from .fusion import fuse_live_with_visual_sibling
 from .hosting import get_hosting_status, manage_hosting_action, start_hosting_server
-from .live_stream import get_live_manager
+from .live_stream import get_live_manager, list_audio_devices
 from .policy import PrivacyPolicy
 from .process_identity import apply_current_process_identity
 from .roshi_ecosystem import ecosystem_status
@@ -64,6 +64,13 @@ def build_parser() -> argparse.ArgumentParser:
     fu = sub.add_parser("fuse", help="Fuse live or session audio affect with sibling Visual Sentiment MCP")
     fu.add_argument("--session-id", default="")
     fu.add_argument("--audio-weight", type=float, default=0.52)
+
+    lv = sub.add_parser("live", help="Real-time audio sentiment (list devices or stream live mic/system audio)")
+    lv.add_argument("live_action", choices=["devices", "monitor"])
+    lv.add_argument("--source", default="mic", choices=["mic", "system", "both"])
+    lv.add_argument("--duration", type=float, default=15.0, help="Monitor duration in seconds (0 = until Ctrl+C)")
+    lv.add_argument("--device-index", type=int, default=None)
+    lv.add_argument("--auto-fuse", action="store_true", help="Live fuse with Roshi Visual Sentiment MCP")
 
     eng = sub.add_parser("engines", help="Show local SER engines and recommended models")
     eng.add_argument("--json", action="store_true")
@@ -147,6 +154,39 @@ def main(argv: list[str] | None = None) -> int:
             if s and s.get("segments"):
                 a_env = s["segments"][-1]
         _print_json(fuse_live_with_visual_sibling(audio_env=a_env, audio_weight=args.audio_weight, vault=vault))
+        return 0
+
+    if args.cmd == "live":
+        if args.live_action == "devices":
+            _print_json(list_audio_devices())
+            return 0
+        import time as _time
+
+        mgr = get_live_manager(vault)
+        q = mgr.subscribe()
+        st = mgr.start(source=args.source, device_index=args.device_index, auto_fuse_visual=bool(args.auto_fuse))
+        sys.stderr.write(f"[live] {st.get('note', 'started')}\n")
+        deadline = (_time.time() + args.duration) if args.duration > 0 else float("inf")
+        try:
+            while _time.time() < deadline:
+                try:
+                    ev = q.get(timeout=0.5)
+                    if ev["event"] == "sentiment.audio.update":
+                        d = ev["data"]
+                        aff = d["affect"]
+                        sys.stdout.write(
+                            f"[{d['timestamp_utc'][11:19]}] {d['subject_label']:<16} "
+                            f"{aff['dominant_emotion'].upper():<9} conf={aff['confidence']:.2f} "
+                            f"V={aff['valence']:+.2f} A={aff['arousal']:.2f} ({d.get('vu_db', -90):.1f} dB)\n"
+                        )
+                        sys.stdout.flush()
+                except Exception:
+                    pass
+        except KeyboardInterrupt:
+            pass
+        finally:
+            mgr.unsubscribe(q)
+            mgr.stop(save_to_vault=True)
         return 0
 
     if args.cmd == "engines":

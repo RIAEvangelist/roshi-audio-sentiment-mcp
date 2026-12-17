@@ -26,7 +26,7 @@ description: 100% local voice emotion recognition, continuous Valence/Arousal/Do
 - **Analyze File / Multi-Voice Diarization**: `analyze_audio_sentiment(audio_path="...", diarization_mode="auto", engine_mode="hybrid", roster=["Speaker A", "Speaker B"])`
 - **Bridge Sibling Recording**: `analyze_sibling_recording(sibling="transcription"|"ftr"|"recorder", item_id="...")`
 - **Inspect Speakers & Shifts**: `get_speaker_emotional_profile(session_id="...")`, `detect_emotional_shifts(session_id="...")`
-- **Live Streaming**: `live_sentiment_stream(action="start", source="push"|"mic"|"meet")`, `live_sentiment_stream(action="latest")`, `live_sentiment_stream(action="stop")`
+- **Real-Time Live Streaming (Mic, System Audio, Dual & Online Diarization)**: `live_sentiment_stream(action="devices")`, `live_sentiment_stream(action="start", source="mic"|"system"|"both"|"browser_mic"|"push", diarize_live=True, auto_fuse_visual=True)`, `live_sentiment_stream(action="latest")`, `live_sentiment_stream(action="rename_speaker", subject_id="speaker-1", subject_label="...")`, `live_sentiment_stream(action="stop")`
 - **Multimodal Fusion**: `fuse_multimodal_sentiment(session_id="...")`
 - **Export Reports**: `export_sentiment_report(session_id="...", output_format="markdown"|"json"|"csv"|"srt"|"vtt")`
 - **Open Studio**: `open_dashboard()` (`https://roshi.audio-sentiment.local/`)

@@ -37,7 +37,7 @@ from .diarizer import analyze_audio_file, detect_emotional_shifts_in_timeline
 from .engines import detect_engine_capabilities
 from .fusion import fuse_live_with_visual_sibling
 from .hosting import get_hosting_status, manage_hosting_action
-from .live_stream import get_live_manager
+from .live_stream import get_live_manager, list_audio_devices
 from .policy import PrivacyPolicy
 from .process_identity import apply_current_process_identity
 from .resources import compute_resource_budget, get_memory_snapshot
@@ -83,6 +83,7 @@ def sentiment_doctor() -> str:
             "memory": get_memory_snapshot(),
             "hosting": get_hosting_status(),
             "vault": vault.stats(),
+            "audio_devices": list_audio_devices(),
             "live_stream": get_live_manager(vault).status(),
             "privacy_policy": policy.summary(),
             "ecosystem": ecosystem_status(),
@@ -256,26 +257,40 @@ def detect_emotional_shifts(
 @mcp.tool()
 def live_sentiment_stream(
     action: str = "status",
-    source: str = "push",
+    source: str = "mic",
     device_index: int | None = None,
+    loopback_device_index: int | None = None,
     engine_mode: str = "hybrid",
-    window_ms: int = 2000,
+    window_ms: int = 1600,
+    hop_ms: int = 450,
+    diarize_live: bool = True,
+    roster: list[str] | None = None,
+    auto_fuse_visual: bool = False,
     publish_agent_board: bool = True,
     pcm16_b64: str = "",
     sample_rate: int = 16000,
-    subject_id: str = "speaker-1",
-    subject_label: str = "Live Speaker",
+    subject_id: str = "",
+    subject_label: str = "",
     transcript_text: str = "",
     save_to_vault: bool = True,
-    limit: int = 20,
+    limit: int = 30,
 ) -> str:
-    """Control real-time audio sentiment streaming (mic, Google Meet/call feed, or pushed PCM16 chunks) with Agent Board `sentiment.audio.*` pub/sub.
+    """Real-time audio sentiment & online multi-speaker diarization for live microphones, Windows WASAPI system audio (calls/Meet/videos), dual mic+system, or pushed PCM16 chunks.
 
-    Actions: 'status', 'start', 'stop', 'ingest_chunk', 'latest'.
+    Actions:
+      - 'devices': list available hardware microphones and Windows WASAPI system-audio loopbacks.
+      - 'start': begin real-time sliding-window capture (`source='mic'|'system'|'loopback'|'both'|'push'|'browser_mic'|'meet'`).
+      - 'status': current live affect, VU dB, active speakers, and multimodal fusion state.
+      - 'latest': most recent real-time `roshi.sentiment.v1` envelopes and live speaker profiles.
+      - 'rename_speaker': rename a live-diarized speaker (`subject_id`, `subject_label`).
+      - 'ingest_chunk': push a base64 PCM16 audio chunk (`pcm16_b64`).
+      - 'stop': stop live capture and optionally save the diarized session to the FTS5 vault.
     """
     _, vault = _get_runtime()
     mgr = get_live_manager(vault)
     act = str(action or "status").strip().lower()
+    if act == "devices":
+        return _json_out({"status": "ok", **list_audio_devices()})
     if act == "status":
         return _json_out({"status": "ok", **mgr.status()})
     if act == "start":
@@ -285,14 +300,21 @@ def live_sentiment_stream(
                 **mgr.start(
                     source=source,
                     device_index=device_index,
+                    loopback_device_index=loopback_device_index,
                     engine_mode=engine_mode,
                     window_ms=window_ms,
+                    hop_ms=hop_ms,
+                    diarize_live=diarize_live,
+                    roster=roster,
+                    auto_fuse_visual=auto_fuse_visual,
                     publish_agent_board=publish_agent_board,
                 ),
             }
         )
     if act == "stop":
         return _json_out({"status": "ok", **mgr.stop(save_to_vault=save_to_vault)})
+    if act == "rename_speaker":
+        return _json_out(mgr.rename_live_speaker(subject_id, subject_label))
     if act == "ingest_chunk":
         if not pcm16_b64:
             return _json_out({"status": "error", "message": "pcm16_b64 is required for action='ingest_chunk'."})
@@ -310,7 +332,7 @@ def live_sentiment_stream(
         )
     if act == "latest":
         return _json_out({"status": "ok", **mgr.latest(limit=limit)})
-    return _json_out({"status": "error", "message": f"Unsupported action {action!r}. Use status|start|stop|ingest_chunk|latest."})
+    return _json_out({"status": "error", "message": f"Unsupported action {action!r}. Use devices|status|start|stop|rename_speaker|ingest_chunk|latest."})
 
 
 @mcp.tool()

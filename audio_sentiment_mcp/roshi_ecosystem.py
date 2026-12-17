@@ -43,8 +43,9 @@ _FALLBACK_LOOPBACK_PORTS: dict[str, int] = {
     "roshi.ftr.local": 8801,
     "roshi.meet.local": 8807,
     "roshi.emissary.local": 8810,
-    "roshi.visual-sentiment.local": 8814,
+    "roshi.livechat.local": 8814,
     "roshi.audio-sentiment.local": 8815,
+    "roshi.visual-sentiment.local": 8816,
 }
 
 _OPENER_CACHE: tuple[str, int | None, urllib.request.OpenerDirector] | None = None
