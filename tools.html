@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MCP Tools &amp; roshi.sentiment.v1 Schema — Roshi's Audio Sentiment MCP</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav>
+  <a class="nav-brand" href="index.html"><img src="../assets/logo.png" alt="Logo"> Roshi's Audio Sentiment MCP</a>
+  <div class="nav-links">
+    <a href="index.html">Overview</a>
+    <a href="diarization.html">Sentiment Diarization</a>
+    <a href="tools.html">MCP Tools &amp; Schema</a>
+    <a href="setup.html">Install &amp; Multi-AI</a>
+    <a href="https://github.com/RIAEvangelist/roshi-audio-sentiment-mcp">GitHub Repo</a>
+  </div>
+</nav>
+<main>
+  <h1>MCP Tools &amp; Multimodal Schema</h1>
+  <table>
+    <tr><th>Tool</th><th>Purpose</th></tr>
+    <tr><td><code>sentiment_doctor</code></td><td>Inspect engines, hardware/RAM, FFmpeg, vault stats, and sibling MCPs</td></tr>
+    <tr><td><code>analyze_audio_sentiment</code></td><td>Analyze voice emotions, VAD, prosody, and multi-speaker sentiment diarization</td></tr>
+    <tr><td><code>analyze_sibling_recording</code></td><td>Pull audio + turns directly from <code>roshi-transcription-mcp</code>, <code>roshi-ftr-mcp</code>, or <code>roshi-recorder-mcp</code></td></tr>
+    <tr><td><code>list_sessions</code> / <code>get_session_details</code> / <code>search_sentiment_vault</code></td><td>Browse and FTS5-search the SHA-256 SQLite vault</td></tr>
+    <tr><td><code>get_speaker_emotional_profile</code> / <code>detect_emotional_shifts</code></td><td>Inspect per-speaker emotional arcs, contagion, tension, and shift timestamps</td></tr>
+    <tr><td><code>live_sentiment_stream</code></td><td>Start/stop live mic, meeting, or pushed PCM16 streaming + Agent Board pub/sub</td></tr>
+    <tr><td><code>fuse_multimodal_sentiment</code></td><td>Fuse audio affect with sibling <code>roshi-visual-sentiment-mcp</code> into <code>sentiment.multimodal.fused</code></td></tr>
+    <tr><td><code>export_sentiment_report</code></td><td>Export Markdown, JSON (<code>roshi.sentiment.v1</code>), CSV, SRT, or VTT</td></tr>
+    <tr><td><code>manage_engines</code> / <code>manage_alert_rules</code> / <code>manage_privacy_policy</code></td><td>Configure SER models, coalesced alerts, and CLI-lockable privacy rules</td></tr>
+    <tr><td><code>manage_hosting</code> / <code>open_dashboard</code></td><td>Control local-only vs opt-in Intranet LAN hosting and open Studio</td></tr>
+  </table>
+
+  <h2>Shared Multimodal Envelope (<code>roshi.sentiment.v1</code>)</h2>
+  <p>Canonical 8-class emotions (<code>neutral</code>, <code>happy</code>, <code>sad</code>, <code>angry</code>, <code>fear</code>, <code>disgust</code>, <code>surprise</code>, <code>contempt</code>), dimensional VAD (<code>valence [-1, 1]</code>, <code>arousal [0, 1]</code>, <code>dominance [0, 1]</code>), and Agent Board topics <code>sentiment.audio.{update,shift,alert}</code> + <code>sentiment.multimodal.fused</code>.</p>
+</main>
+<footer>
+  <a href="https://github.com/RIAEvangelist/roshi-audio-sentiment-mcp">GitHub Repository</a> · Runs 100% locally on your own hardware
+</footer>
+</body>
+</html>
