@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sentiment Diarization &amp; SER Engines — Roshi's Audio Sentiment MCP</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav>
+  <a class="nav-brand" href="index.html"><img src="../assets/logo.png" alt="Logo"> Roshi's Audio Sentiment MCP</a>
+  <div class="nav-links">
+    <a href="index.html">Overview</a>
+    <a href="diarization.html">Sentiment Diarization</a>
+    <a href="tools.html">MCP Tools &amp; Schema</a>
+    <a href="setup.html">Install &amp; Multi-AI</a>
+    <a href="https://github.com/RIAEvangelist/roshi-audio-sentiment-mcp">GitHub Repo</a>
+  </div>
+</nav>
+<main>
+  <h1>Multi-Speaker Sentiment Diarization</h1>
+  <p>Separate who is speaking and track each voice's emotional trajectory, prosody, shifts, and conversational tension dynamics.</p>
+
+  <h2>Three Seamless Diarization Modes</h2>
+  <table>
+    <tr><th>Mode</th><th>How It Works</th><th>Best For</th></tr>
+    <tr><td><code>auto</code> / <code>transcription_bridge</code></td><td>Reuses supplied turns or <code>roshi-transcription-mcp</code> (Nemotron-3 Diarization + contextual speaker names/roles)</td><td>Long meetings, interviews, hearings, and calls with transcripts</td></tr>
+    <tr><td><code>channels</code></td><td>Per-channel VAD + overlap tagging across stereo Left/Right or multi-mic stems (e.g. FTR <code>.trm</code>)</td><td>Separate-mic recordings and heavy crosstalk</td></tr>
+    <tr><td><code>standalone</code></td><td>Built-in adaptive VAD + 24-dim acoustic voiceprint (log-mel + pitch) cosine clustering</td><td>Zero-dependency instant multi-voice analysis anywhere</td></tr>
+  </table>
+
+  <h2 id="engines">Hybrid 3-Tier Local Voice Emotion Engine</h2>
+  <ol>
+    <li><strong>Prosody DSP (Instant Baseline, 0 VRAM):</strong> Extracts pitch <code>F0</code> mean/std/slope, RMS dB, dynamic range, speech rate, pause ratio, jitter/shimmer, spectral brightness, and vocal cues (<code>raised_voice</code>, <code>whisper_soft</code>, <code>rapid_speech</code>, <code>hesitation_pauses</code>, <code>laughter_burst_candidate</code>, <code>sigh_exhale_candidate</code>).</li>
+    <li><strong>Local Neural SER (Optional GPU/CPU):</strong> Supports <code>emotion2vec/emotion2vec_plus_large</code> (8-class categorical), <code>ehcalabres/wav2vec2-lg-xlsr-en-speech-emotion-recognition</code>, and <code>audeering/wav2vec2-large-robust-12-ft-emotion-msp-dim</code> (continuous Valence/Arousal/Dominance), VRAM-coordinated via Roshi's Model Manager.</li>
+    <li><strong>Acoustic-vs-Lexical Divergence:</strong> Compares vocal tone against transcript wording to flag potential sarcasm, masked frustration, or neutral phrasing delivered with high emotional activation.</li>
+  </ol>
+</main>
+<footer>
+  <a href="https://github.com/RIAEvangelist/roshi-audio-sentiment-mcp">GitHub Repository</a> · Runs 100% locally on your own hardware
+</footer>
+</body>
+</html>

@@ -1,0 +1,20 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-10-17/server.schema.json",
+  "name": "io.github.RIAEvangelist/roshi-audio-sentiment-mcp",
+  "description": "100% local voice emotion recognition, continuous VAD, prosody analysis, multi-speaker sentiment diarization, live streaming & multimodal fusion MCP.",
+  "repository": {
+    "url": "https://github.com/RIAEvangelist/roshi-audio-sentiment-mcp",
+    "source": "github"
+  },
+  "version": "0.1.0",
+  "packages": [
+    {
+      "registryType": "pypi",
+      "identifier": "roshi-audio-sentiment-mcp",
+      "version": "0.1.0",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}

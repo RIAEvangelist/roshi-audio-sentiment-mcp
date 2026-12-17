@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roshi's Audio Sentiment MCP — Local Voice Emotion &amp; Sentiment Diarization</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav>
+  <a class="nav-brand" href="index.html"><img src="../assets/logo.png" alt="Logo"> Roshi's Audio Sentiment MCP</a>
+  <div class="nav-links">
+    <a href="index.html">Overview</a>
+    <a href="diarization.html">Sentiment Diarization</a>
+    <a href="tools.html">MCP Tools &amp; Schema</a>
+    <a href="setup.html">Install &amp; Multi-AI</a>
+    <a href="https://github.com/RIAEvangelist/roshi-audio-sentiment-mcp">GitHub Repo</a>
+  </div>
+</nav>
+<main>
+  <img class="hero-banner" src="../assets/roshi-audio-sentiment-mcp-header.png" alt="Roshi's Audio Sentiment MCP">
+  <h1>Roshi's Audio Sentiment MCP</h1>
+  <p>100% local voice emotion recognition, continuous Valence/Arousal/Dominance (VAD), acoustic prosody analysis, multi-speaker sentiment diarization, live audio streaming, and multimodal fusion for <strong>Hermes</strong>, <strong>OpenClaw</strong>, <strong>Antigravity</strong>, <strong>Codex</strong>, <strong>Claude Code</strong>, and <strong>VS Code</strong>.</p>
+
+  <div class="notice">
+    <strong>Local-First Hardware Guarantee:</strong> Runs strictly on your own machine, device, or private server — never a cloud SaaS. Audio, speaker profiles, and the SHA-256 FTS5 vault stay local (<code>local_only</code> by default; optional Bearer-authenticated Intranet/LAN sharing is opt-in).
+  </div>
+
+  <div class="grid">
+    <a class="card" href="diarization.html">
+      <h3>Multi-Voice Sentiment Diarization</h3>
+      <p>Auto-bridges Nemotron-3 (<code>roshi-transcription-mcp</code>), stereo/FTR multi-mic stems, or standalone acoustic speaker clustering with per-speaker emotional arcs.</p>
+    </a>
+    <a class="card" href="diarization.html#engines">
+      <h3>Hybrid 3-Tier SER + Divergence</h3>
+      <p>Instant prosody DSP + optional <code>emotion2vec+</code> &amp; <code>wav2vec2-msp-dim</code> VAD + acoustic-vs-words sarcasm/tension divergence.</p>
+    </a>
+    <a class="card" href="tools.html">
+      <h3>Shared roshi.sentiment.v1 Fusion</h3>
+      <p>Fuses cleanly with sibling Roshi's Visual Sentiment MCP into <code>sentiment.multimodal.fused</code> with masked-emotion detection.</p>
+    </a>
+    <a class="card" href="setup.html">
+      <h3>Sanctuary Studio &amp; Multi-AI</h3>
+      <p>3-column resizable Studio at <code>https://roshi.audio-sentiment.local/</code> with live browser mic, CLI, stdio MCP, and SSE events.</p>
+    </a>
+  </div>
+
+  <h2>Quick Install</h2>
+  <pre>git clone https://github.com/RIAEvangelist/roshi-audio-sentiment-mcp.git
+cd roshi-audio-sentiment-mcp
+# Windows PowerShell
+.\setup.ps1 -InstallPlugin
+# macOS / Linux
+./setup.sh --install-plugin</pre>
+</main>
+<footer>
+  <a href="https://github.com/RIAEvangelist/roshi-audio-sentiment-mcp">GitHub Repository</a> ·
+  <a href="https://pypi.org/project/roshi-audio-sentiment-mcp/">PyPI</a> ·
+  <a href="https://glama.ai/mcp/servers/@RIAEvangelist/roshi-audio-sentiment-mcp">Glama Directory</a> · MIT License
+</footer>
+</body>
+</html>

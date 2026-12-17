@@ -1,0 +1,50 @@
+:root {
+  --bg: #08101c;
+  --panel: #0f1b2e;
+  --border: rgba(212, 168, 83, 0.25);
+  --gold: #d4a853;
+  --gold-hi: #f0ca75;
+  --cyan: #38bdf8;
+  --text: #e8eef8;
+  --muted: #93a4be;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: radial-gradient(circle at 20% 0%, #12233d 0%, var(--bg) 52%);
+  color: var(--text); font-family: "Segoe UI", system-ui, -apple-system, sans-serif; line-height: 1.6;
+}
+a { color: var(--cyan); text-decoration: none; }
+a:hover { text-decoration: underline; }
+nav {
+  position: sticky; top: 0; z-index: 20; background: rgba(8, 16, 28, 0.94);
+  backdrop-filter: blur(8px); border-bottom: 1px solid var(--border);
+  padding: 12px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+}
+.nav-brand { display: flex; align-items: center; gap: 10px; font-weight: 700; color: var(--gold-hi); }
+.nav-brand img { width: 28px; height: 28px; object-fit: contain; }
+.nav-links { display: flex; gap: 16px; flex-wrap: wrap; font-size: 14px; }
+main { max-width: 980px; margin: 0 auto; padding: 28px 20px 64px; }
+.hero-banner { width: 100%; border-radius: 14px; border: 1px solid var(--border); display: block; object-fit: contain; }
+h1 { color: var(--gold-hi); margin: 20px 0 8px; font-size: 32px; }
+h2 { color: var(--gold); margin-top: 28px; border-bottom: 1px solid var(--border); padding-bottom: 6px; }
+.notice {
+  background: rgba(56, 189, 248, 0.08); border: 1px solid rgba(56, 189, 248, 0.35);
+  border-radius: 10px; padding: 14px 16px; margin: 18px 0; font-size: 14px;
+}
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-top: 18px; }
+.card {
+  background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 16px;
+}
+.card h3 { margin: 0 0 6px; color: var(--gold-hi); font-size: 16px; }
+.card p { margin: 0; color: var(--muted); font-size: 13.5px; }
+pre {
+  background: #060c16; border: 1px solid rgba(148, 163, 184, 0.22); border-radius: 9px;
+  padding: 13px 15px; overflow-x: auto; font-size: 13px; color: #dbeafe;
+}
+code { font-family: ui-monospace, Consolas, monospace; color: #fde68a; }
+table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 13.5px; }
+th, td { border: 1px solid rgba(148, 163, 184, 0.2); padding: 9px 10px; text-align: left; }
+th { background: rgba(212, 168, 83, 0.12); color: var(--gold-hi); }
+footer {
+  border-top: 1px solid var(--border); text-align: center; padding: 20px; color: var(--muted); font-size: 13px;
+}

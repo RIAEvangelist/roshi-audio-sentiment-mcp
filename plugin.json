@@ -1,0 +1,48 @@
+{
+  "id": "roshi-audio-sentiment-mcp",
+  "name": "roshi-audio-sentiment-mcp",
+  "displayName": "Roshi's Audio Sentiment MCP",
+  "version": "0.1.0",
+  "description": "100% local voice emotion recognition, continuous Valence/Arousal/Dominance (VAD), prosody analysis, multi-speaker sentiment diarization, live streaming, and multimodal fusion MCP.",
+  "author": {
+    "name": "RIAEvangelist (Roshi)",
+    "url": "https://github.com/RIAEvangelist"
+  },
+  "homepage": "https://riaevangelist.github.io/roshi-audio-sentiment-mcp/",
+  "repository": "https://github.com/RIAEvangelist/roshi-audio-sentiment-mcp",
+  "license": "MIT",
+  "icon": "./assets/logo.png",
+  "logo": "assets/logo.png",
+  "banner": "./assets/roshi-audio-sentiment-mcp-header.png",
+  "skills": "./skills/",
+  "rules": "./rules/",
+  "mcpServers": "./mcp_config.json",
+  "daemon": {
+    "port": 8815,
+    "hostname": "roshi.audio-sentiment.local",
+    "health_path": "/api/v1/health",
+    "args": [
+      "-m",
+      "audio_sentiment_mcp.cli",
+      "hosting",
+      "run"
+    ]
+  },
+  "keywords": [
+    "audio-sentiment",
+    "speech-emotion-recognition",
+    "sentiment-diarization",
+    "voice-emotion",
+    "prosody",
+    "vad",
+    "multimodal",
+    "mcp"
+  ],
+  "suggestedPrompts": [
+    "Run sentiment_doctor to inspect available voice emotion engines and sibling MCPs",
+    "Run multi-speaker sentiment diarization on a recording and highlight emotional shifts",
+    "Start live audio sentiment streaming and publish sentiment.audio.* events to Agent Board",
+    "Fuse my audio sentiment with Roshi's Visual Sentiment MCP into sentiment.multimodal.fused",
+    "Open Roshi's Audio Sentiment Studio at https://roshi.audio-sentiment.local/"
+  ]
+}

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Install &amp; Multi-AI Setup — Roshi's Audio Sentiment MCP</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav>
+  <a class="nav-brand" href="index.html"><img src="../assets/logo.png" alt="Logo"> Roshi's Audio Sentiment MCP</a>
+  <div class="nav-links">
+    <a href="index.html">Overview</a>
+    <a href="diarization.html">Sentiment Diarization</a>
+    <a href="tools.html">MCP Tools &amp; Schema</a>
+    <a href="setup.html">Install &amp; Multi-AI</a>
+    <a href="https://github.com/RIAEvangelist/roshi-audio-sentiment-mcp">GitHub Repo</a>
+  </div>
+</nav>
+<main>
+  <h1>Install &amp; Connect Any AI Host</h1>
+  <div class="notice">
+    First-class support across <strong>Hermes</strong>, <strong>OpenClaw</strong>, <strong>goose</strong>, <strong>Cline</strong>, <strong>Continue</strong>, <strong>VS Code / GitHub Copilot</strong>, <strong>Antigravity</strong>, <strong>Codex</strong>, and <strong>Claude Code</strong> via stdio MCP, standalone CLI, and localhost REST + SSE.
+  </div>
+
+  <h2>Hermes / OpenClaw / Custom Local AI (CLI &amp; HTTP/SSE)</h2>
+  <pre>python bootstrap_mcp.py --cli doctor
+python bootstrap_mcp.py --cli analyze call.wav --diarization auto
+python bootstrap_mcp.py --cli hosting start
+# Subscribe to live SSE events:
+curl -N https://roshi.audio-sentiment.local/api/v1/stream/events</pre>
+
+  <h2>Standard MCP Config (Hermes, Claude Code, Codex, Antigravity, VS Code)</h2>
+  <pre>{
+  "mcpServers": {
+    "roshi-audio-sentiment-mcp": {
+      "command": "python",
+      "args": ["/path/to/roshi-audio-sentiment-mcp/bootstrap_mcp.py"]
+    }
+  }
+}</pre>
+
+  <h2>Optional Local Neural SER Weights</h2>
+  <pre># Inside isolated venv (~/.cache/roshi-audio-sentiment-mcp/venv)
+pip install torch transformers   # wav2vec2 MSP-Podcast VAD + XLSR SER
+pip install funasr               # emotion2vec+ large
+pip install sounddevice          # direct local mic capture (browser mic works without it)</pre>
+</main>
+<footer>
+  <a href="https://github.com/RIAEvangelist/roshi-audio-sentiment-mcp">GitHub Repository</a> · Canonical Studio: <code>https://roshi.audio-sentiment.local/</code>
+</footer>
+</body>
+</html>

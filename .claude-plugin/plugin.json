@@ -1,0 +1,9 @@
+{
+  "name": "roshi-audio-sentiment-mcp",
+  "version": "0.1.0",
+  "description": "100% local voice emotion recognition, continuous VAD, prosody analysis, multi-speaker sentiment diarization, live streaming & multimodal fusion MCP.",
+  "author": { "name": "RIAEvangelist (Roshi)" },
+  "repository": "https://github.com/RIAEvangelist/roshi-audio-sentiment-mcp",
+  "license": "MIT",
+  "mcpServers": "../mcp_config.json"
+}

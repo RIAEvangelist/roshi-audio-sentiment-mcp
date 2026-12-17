@@ -1,0 +1,7 @@
+name: roshi-audio-sentiment-mcp
+display_name: Roshi's Audio Sentiment MCP
+description: 100% local voice emotion recognition, multi-speaker sentiment diarization, live audio affect streaming, and multimodal fusion (roshi.sentiment.v1).
+canonical_url: https://roshi.audio-sentiment.local/
+port: 8815
+mcp_command: python bootstrap_mcp.py
+cli_command: python bootstrap_mcp.py --cli

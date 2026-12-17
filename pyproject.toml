@@ -1,0 +1,61 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "roshi-audio-sentiment-mcp"
+version = "0.1.0"
+description = "100% local voice emotion recognition, continuous Valence/Arousal/Dominance (VAD), prosody analysis, multi-speaker sentiment diarization, live streaming & multimodal fusion MCP."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+authors = [{name = "RIAEvangelist (Roshi)", email = "flashevangelist@gmail.com"}]
+keywords = [
+  "audio-sentiment",
+  "speech-emotion-recognition",
+  "sentiment-diarization",
+  "voice-emotion",
+  "prosody",
+  "valence-arousal-dominance",
+  "diarization",
+  "multimodal-sentiment",
+  "mcp",
+  "local-first",
+]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Multimedia :: Sound/Audio :: Analysis",
+]
+dependencies = [
+  "mcp>=1.2.0",
+  "numpy>=1.26.0",
+  "pillow>=10.0.0",
+]
+
+[project.optional-dependencies]
+neural = ["torch>=2.1.0", "transformers>=4.40.0"]
+emotion2vec = ["funasr>=1.1.0"]
+live = ["sounddevice>=0.4.6"]
+dev = ["pytest>=8.0.0"]
+
+[project.urls]
+Homepage = "https://riaevangelist.github.io/roshi-audio-sentiment-mcp/"
+Repository = "https://github.com/RIAEvangelist/roshi-audio-sentiment-mcp"
+Issues = "https://github.com/RIAEvangelist/roshi-audio-sentiment-mcp/issues"
+
+[project.scripts]
+roshi-audio-sentiment-mcp = "audio_sentiment_mcp.server:main"
+roshi-audio-sentiment-cli = "audio_sentiment_mcp.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["audio_sentiment_mcp*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
